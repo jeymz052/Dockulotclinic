@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { stripSoapFromPrescriptionInstructions } from "@/src/lib/prescription-notes";
 import {
   FaArrowDownAZ,
   FaArrowLeft,
@@ -1225,7 +1226,7 @@ function PrescriptionPreview({ item }: { item: MedicalDocumentItem }) {
         <div className="mt-8">
           <p className="text-sm font-semibold italic text-black">Note:</p>
           <p className="mt-1 text-sm leading-6 text-neutral-800">
-            {item.prescriptionGeneralInstructions || "No additional instructions recorded."}
+            {stripSoapFromPrescriptionInstructions(item.prescriptionGeneralInstructions) || "No additional instructions recorded."}
           </p>
           {item.prescriptionFollowUpDate ? (
             <p className="mt-1 text-sm leading-6 text-neutral-800">

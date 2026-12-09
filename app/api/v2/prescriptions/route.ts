@@ -122,7 +122,7 @@ export async function POST(req: Request) {
         patient_id: body.patient_id,
         doctor_id: body.doctor_id,
         diagnosis_id: diagnosisId ?? body.diagnosis_id ?? null,
-        general_instructions: generalInstructions ?? treatmentPlan,
+        general_instructions: generalInstructions,
         follow_up_date: followUpDate,
         released_to_patient: releaseToPortal,
       })

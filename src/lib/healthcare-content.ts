@@ -99,7 +99,6 @@ export const publicNav: PublicNavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "🔥 11.11 Sale", href: "/#sale" },
   { label: "Online", href: "/online-services" },
   { label: "Book", href: "/booking" },
   { label: "Blog", href: "/#blog" },

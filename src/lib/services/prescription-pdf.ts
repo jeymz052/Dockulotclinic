@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { deflateSync, inflateSync } from "node:zlib";
+import { stripSoapFromPrescriptionInstructions } from "@/src/lib/prescription-notes";
 
 export type PrescriptionPdfRow = {
   id: string;
@@ -404,8 +405,9 @@ export function createPrescriptionPdf(row: PrescriptionPdfRow) {
   const patientName = row.patients?.profiles?.full_name ?? "Patient";
   const patientAge = ageFromDob(row.patients?.dob, createdAt);
   const followUp = row.follow_up_date ?? row.diagnoses?.follow_up_date ?? "";
+  const cleanInstructions = stripSoapFromPrescriptionInstructions(row.general_instructions);
   const note = [
-    row.general_instructions ? `Instructions: ${row.general_instructions}` : "",
+    cleanInstructions ? `Instructions: ${cleanInstructions}` : "",
     followUp ? `Follow-up: ${followUp}` : "",
   ].filter(Boolean).join("\n") || "No additional notes.";
 
